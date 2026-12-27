@@ -1,3 +1,3 @@
 // Address of the publishing service (see editor-api/README.md).
-// Filled in once the service is deployed, e.g. "https://annakreil-editor.example.workers.dev"
-const EDITOR_API = "";
+// Changes only if the service moves to another address.
+const EDITOR_API = "https://annakreil-editor.gabrielschwarz14.workers.dev";
