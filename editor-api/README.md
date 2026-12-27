@@ -12,7 +12,7 @@ repository is public.
 
 | Name | What it is |
 | --- | --- |
-| `EDITOR_PASSWORD` | The password for the editor. At least 16 characters. Use five or more random words: whoever has it can change the website. |
+| `EDITOR_PASSWORD` | The password for the editor. At least 12 characters, better five or more random words: whoever has it can change the website. |
 | `GITHUB_TOKEN` | The key that lets this program save to the website repository. |
 
 ### Making the GitHub token
@@ -75,7 +75,7 @@ stays online.
 
 | The server says | Meaning |
 | --- | --- |
-| `not_configured` | A secret is missing, or the password is shorter than 16 characters. |
+| `not_configured` | A secret is missing, or the password is shorter than 12 characters. |
 | `github_token` | The token ran out or may not write to the repository. Renew it. |
 | `github_error` | GitHub had a problem. Try again in a few minutes. |
 | `too_many_attempts` | Too many sign-ins from one place. Wait a minute. |

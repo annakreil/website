@@ -2,7 +2,7 @@
 // a browser. Nothing here can reach the real GitHub or the live site.
 //
 //   node test/serve.js --repo <path to a throw-away clone> --port 8787 \
-//     --origin http://localhost:8080 --password <at least 16 characters>
+//     --origin http://localhost:8080 --password <at least 12 characters>
 //
 // Publishing moves the main branch inside that clone but not its checked-out
 // files; `git -C <clone> reset --hard` brings them up to date.
@@ -22,8 +22,8 @@ const { values } = parseArgs({
     password: { type: "string" },
   },
 });
-if (!values.repo || (values.password ?? "").length < 16) {
-  console.error("Needed: --repo <throw-away clone> --password <at least 16 characters>");
+if (!values.repo || (values.password ?? "").length < 12) {
+  console.error("Needed: --repo <throw-away clone> --password <at least 12 characters>");
   process.exit(1);
 }
 

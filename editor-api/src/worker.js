@@ -11,7 +11,7 @@ const MEDIA_PATH =
 
 const SHA = /^[0-9a-f]{40}$/;
 const SESSION_MS = 12 * 60 * 60 * 1000;
-const MIN_PASSWORD_LENGTH = 16;
+const MIN_PASSWORD_LENGTH = 12;
 const LOGIN_TRIES_PER_MINUTE = 10;
 const MAX_LOGIN_BYTES = 4 * 1024;
 const MAX_PUBLISH_BYTES = 2 * 1024 * 1024;
