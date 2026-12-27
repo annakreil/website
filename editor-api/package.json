@@ -1,0 +1,24 @@
+{
+  "name": "annakreil-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/worker.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "EDITOR_PASSWORD": {
+        "description": "The password for the editor. At least 10 characters; a few random words work well."
+      },
+      "GITHUB_TOKEN": {
+        "description": "A fine-grained GitHub token made by the annakreil account: only the website repository, Contents: read and write."
+      }
+    }
+  }
+}

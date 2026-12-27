@@ -1,0 +1,20 @@
+name = "annakreil-editor"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+# Preview links of older versions would keep accepting the old password.
+preview_urls = false
+
+[vars]
+GITHUB_REPO = "annakreil/website"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGINS = "https://annakreil.com,https://www.annakreil.com"
+
+# Sign-in attempts: 10 per minute for each visitor address.
+# The period can only be 10 or 60 seconds.
+[[ratelimits]]
+name = "LOGIN_LIMITER"
+namespace_id = "2026"
+simple = { limit = 10, period = 60 }
+
+# EDITOR_PASSWORD and GITHUB_TOKEN are secrets: never write them in this file.

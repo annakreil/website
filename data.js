@@ -1,3 +1,5 @@
+const site = { intro: "work by anna kreil", password: "2026" };
+
 const projects = [
     {
         id: "01",

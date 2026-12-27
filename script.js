@@ -8,7 +8,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const openingScreen = document.getElementById("opening-screen");
     const typeWriterEl = document.getElementById("typewriter-text");
 
-    const secretPassword = "2026"; 
+    // Settings from data.js (about, imprint and privacy don't load it)
+    const { intro, password: secretPassword } = {
+        intro: "work by anna kreil",
+        password: "2026",
+        ...(typeof site !== "undefined" ? site : {})
+    };
 
     // Funktion, die die Typewriter-Animation steuert
     function triggerOpeningLogic() {
@@ -22,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 openingScreen.style.display = "none";
             } else if (typeWriterEl) {
                 typeWriterEl.innerHTML = ""; // Sicherstellen, dass das Feld leer ist
-                const textToType = "work by anna kreil";
+                const textToType = intro;
                 let i = 0;
                 
                 function typeWriter() {
@@ -70,14 +75,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Private Projekte (im Editor markiert) erscheinen nicht auf der Website
+    const visibleProjects = typeof projects !== "undefined" ? projects.filter(p => !p.private) : [];
+
     // --- 2. Home Screen (Direct Load from Data) ---
     const projectGrid = document.getElementById("project-grid");
     if (projectGrid && typeof projects !== "undefined") {
-        projects.forEach((project, index) => {
+        const columns = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--grid-columns")) || 3;
+
+        visibleProjects.forEach((project, index) => {
             const projectLink = document.createElement("a");
             projectLink.className = "project-item reveal"; 
             projectLink.href = `project.html?id=${project.id}`;
-            projectLink.style.transitionDelay = `${(index % 3) * 0.15}s`;
+            projectLink.style.transitionDelay = `${(index % columns) * 0.15}s`;
 
             const imgWrapper = document.createElement("div");
             imgWrapper.className = "image-wrapper";
@@ -143,21 +153,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (projectInfoContainer && sliderEl && typeof projects !== "undefined") {
         const urlParams = new URLSearchParams(window.location.search);
         const projectId = urlParams.get("id");
-        const currentProject = projects.find(p => p.id === projectId);
+        const currentProject = visibleProjects.find(p => p.id === projectId);
+
+        // Projekttexte sind reiner Text, kein HTML
+        const escapeHTML = (str) => str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
         if (currentProject) {
             
-            let textHTML = currentProject.text ? `<div class="project-text">${currentProject.text}</div>` : '';
+            let textHTML = currentProject.text ? `<div class="project-text">${escapeHTML(currentProject.text)}</div>` : '';
             
             let creditsHTML = '';
             if (currentProject.credits || currentProject.roles) {
                 let creditsPart = currentProject.credits ? `
                     <div class="meta-line meta-heading">credits</div>
-                    <div class="meta-line">${currentProject.credits}</div>
+                    <div class="meta-line">${escapeHTML(currentProject.credits)}</div>
                 ` : '';
                 
                 let rolesPart = currentProject.roles ? `
-                    <div class="meta-line">${currentProject.roles}</div>
+                    <div class="meta-line">${escapeHTML(currentProject.roles)}</div>
                 ` : '';
 
                 let middleDivider = (currentProject.credits && currentProject.roles) ? `<hr class="project-divider">` : '';
@@ -175,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             projectInfoContainer.innerHTML = `
-                <h1>${currentProject.name}</h1>
+                <h1>${escapeHTML(currentProject.name)}</h1>
                 ${textHTML}
                 ${creditsHTML}
             `;
@@ -211,8 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 initLightbox(loadedMedia);
-            } else {
-                sliderEl.innerHTML = "<p>keine medien für dieses projekt gefunden.</p>";
             }
 
         } else {

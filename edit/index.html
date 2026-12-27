@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>editor — anna kreil</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="edit.css">
+</head>
+<body>
+
+    <form id="login">
+        <div class="main-logo">anna kreil</div>
+        <p>editor</p>
+        <input type="text" name="username" value="anna" autocomplete="username" hidden>
+        <input type="password" id="login-password" placeholder="password" aria-label="password" autocomplete="current-password">
+        <button type="submit" class="text-button">enter</button>
+        <p id="login-message" role="alert"></p>
+    </form>
+
+    <div id="editor" hidden>
+        <header>
+            <div class="main-logo"><a href="#work">anna kreil</a></div>
+            <nav>
+                <ul id="tabs">
+                    <li><a href="#work">work</a></li>
+                    <li><a href="#about">about</a></li>
+                    <li><a href="#imprint">imprint</a></li>
+                    <li><a href="#privacy">privacy</a></li>
+                    <li><a href="#look">look</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="view"></main>
+
+        <div id="toast" role="status" hidden></div>
+
+        <div id="bar">
+            <span id="bar-status" role="status"></span>
+            <span class="bar-actions">
+                <button type="button" id="discard">undo all changes</button>
+                <button type="button" id="publish" class="solid">publish</button>
+                <a id="visit" href="../index.html?hero=skip" target="_blank" rel="noopener">open website</a>
+                <button type="button" id="sign-out">sign out</button>
+            </span>
+        </div>
+    </div>
+
+    <dialog id="dialog"></dialog>
+
+    <script src="config.js"></script>
+    <script src="vendor/sortable.min.js"></script>
+    <script src="content.js"></script>
+    <script src="edit.js"></script>
+</body>
+</html>
