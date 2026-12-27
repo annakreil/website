@@ -12,7 +12,7 @@ repository is public.
 
 | Name | What it is |
 | --- | --- |
-| `EDITOR_PASSWORD` | The password for the editor. At least 10 characters. A few random words are good: whoever has it can change the website. |
+| `EDITOR_PASSWORD` | The password for the editor. At least 16 characters. Use five or more random words: whoever has it can change the website. |
 | `GITHUB_TOKEN` | The key that lets this program save to the website repository. |
 
 ### Making the GitHub token
@@ -45,8 +45,13 @@ npx wrangler secret put GITHUB_TOKEN
 ```
 
 Either way you get an address like
-`https://annakreil-editor.<something>.workers.dev`. The editor page needs to
-know this address.
+`https://annakreil-editor.<something>.workers.dev`. Put it between the quotes
+in `edit/config.js` and push that to `main`. Until then the editor says it
+isn't connected yet.
+
+The button makes a copy of this folder, so later changes to `src/worker.js`
+here don't reach Cloudflare by themselves. With the second way, run
+`npm run deploy` again.
 
 ## Changing the password
 
@@ -70,7 +75,7 @@ stays online.
 
 | The server says | Meaning |
 | --- | --- |
-| `not_configured` | A secret is missing, or the password is shorter than 10 characters. |
+| `not_configured` | A secret is missing, or the password is shorter than 16 characters. |
 | `github_token` | The token ran out or may not write to the repository. Renew it. |
 | `github_error` | GitHub had a problem. Try again in a few minutes. |
 | `too_many_attempts` | Too many sign-ins from one place. Wait a minute. |

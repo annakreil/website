@@ -75,12 +75,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Private Projekte (im Editor markiert) erscheinen nicht auf der Website
+    const visibleProjects = typeof projects !== "undefined" ? projects.filter(p => !p.private) : [];
+
     // --- 2. Home Screen (Direct Load from Data) ---
     const projectGrid = document.getElementById("project-grid");
     if (projectGrid && typeof projects !== "undefined") {
         const columns = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--grid-columns")) || 3;
 
-        projects.forEach((project, index) => {
+        visibleProjects.forEach((project, index) => {
             const projectLink = document.createElement("a");
             projectLink.className = "project-item reveal"; 
             projectLink.href = `project.html?id=${project.id}`;
@@ -150,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (projectInfoContainer && sliderEl && typeof projects !== "undefined") {
         const urlParams = new URLSearchParams(window.location.search);
         const projectId = urlParams.get("id");
-        const currentProject = projects.find(p => p.id === projectId);
+        const currentProject = visibleProjects.find(p => p.id === projectId);
 
         // Projekttexte sind reiner Text, kein HTML
         const escapeHTML = (str) => str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

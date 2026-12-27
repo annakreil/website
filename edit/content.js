@@ -2,7 +2,7 @@
 // No network and no page elements in here, so every step is easy to check.
 const Content = (() => {
     const MARKERS = /(<!-- editor:start -->)([\s\S]*?)([ \t]*<!-- editor:end -->)/;
-    const KEYS = ["id", "name", "roles", "text", "credits", "cover", "media"];
+    const KEYS = ["id", "private", "name", "roles", "text", "credits", "cover", "media"];
 
     // --- data.js: site settings and projects ---
     function readData(source) {
@@ -51,7 +51,7 @@ const Content = (() => {
     }
 
     const escape = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const LINKS = /\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)|(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)])|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+    const LINKS = /\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)|(https?:\/\/(?:[^\s<>"()]|\([^\s<>"()]*\))*(?:[^\s<>"().,;:!?]|\([^\s<>"()]*\)))|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
 
     function inlineHTML(text) {
         let out = "", last = 0;

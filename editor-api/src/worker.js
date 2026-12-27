@@ -11,7 +11,7 @@ const MEDIA_PATH =
 
 const SHA = /^[0-9a-f]{40}$/;
 const SESSION_MS = 12 * 60 * 60 * 1000;
-const MIN_PASSWORD_LENGTH = 10;
+const MIN_PASSWORD_LENGTH = 16;
 const LOGIN_TRIES_PER_MINUTE = 10;
 const MAX_LOGIN_BYTES = 4 * 1024;
 const MAX_PUBLISH_BYTES = 2 * 1024 * 1024;
@@ -261,7 +261,7 @@ function checkPublish({ head, message, text = {}, media = [], remove = [] }) {
   }
   remove.forEach(checkMediaPath);
 
-  const cleanMessage = message.replace(/[\s\p{Cc}]+/gu, " ").trim().slice(0, 200);
+  const cleanMessage = message.replace(/[\s\p{Cc}]+/gu, " ").trim().slice(0, 200).toWellFormed();
   return { head, message: cleanMessage || "Update website", text, media, remove };
 }
 
@@ -304,12 +304,13 @@ async function github(env, method, path, body) {
 
   // The log gets the status only; GitHub's answer stays here.
   console.error(`GitHub answered ${response.status} to ${method} ${path.split("/")[2]}`);
-  const error = new ApiError(502, tokenRejected(response, method) ? "github_token" : "github_error");
+  const error = new ApiError(502, tokenRejected(response, method, data) ? "github_token" : "github_error");
   error.notFastForward = response.status === 422 && /fast.?forward/i.test(data?.message ?? "");
   throw error;
 }
 
-function tokenRejected({ status, headers }, method) {
+function tokenRejected({ status, headers }, method, data) {
+  if (/rate limit/i.test(data?.message ?? "")) return false;
   if (status === 401) return true;
   if (status === 403) return headers.get("X-RateLimit-Remaining") !== "0" && !headers.has("Retry-After");
   return status === 404 && method !== "GET"; // how GitHub says "you may not write here"
